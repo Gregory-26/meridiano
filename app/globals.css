@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* Portfólio: papel frio, tinta e cobalto. */
+:root {
+  --background: #e4e7e6;
+  --foreground: #14181a;
+  --card: #f2f4f3;
+  --muted: #d5dad8;
+  --muted-foreground: #4c5553;
+  --border: #b9c1be;
+  --primary: #2340d9;
+  --primary-foreground: #ffffff;
+  --destructive: #a8261c;
+  --ring: #2340d9;
+  --radius: 0.5rem;
+  --font-body: var(--font-archivo);
+  --font-code: ui-monospace, monospace;
+}
+
+/* Prumo: grafite e latão. */
+.theme-prumo {
+  --background: #0f1113;
+  --foreground: #eceae4;
+  --card: #16191c;
+  --muted: #1e2226;
+  --muted-foreground: #a0a3a4;
+  --border: #2a2e32;
+  --primary: #ddb067;
+  --primary-foreground: #1a1408;
+  --destructive: #ec8a6c;
+  --ring: #ddb067;
+  --font-body: var(--font-instrument);
+  color-scheme: dark;
+}
+
+/* Cadê: verde-mata e rosa-chiclete. */
+.theme-cade {
+  --background: #f1f5f0;
+  --foreground: #0c2b22;
+  --card: #ffffff;
+  --muted: #e0e9e1;
+  --muted-foreground: #486159;
+  --border: #c6d4ca;
+  --primary: #0e4a3b;
+  --primary-foreground: #f1f5f0;
+  --destructive: #ab2a1e;
+  --ring: #c23f7c;
+  --radius: 0.75rem;
+  --font-body: var(--font-red-hat);
+  --font-code: var(--font-red-hat-mono);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-body), sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --animate-accordion-down: accordion-down 240ms ease-out;
+  --animate-accordion-up: accordion-up 200ms ease-in;
+  --animate-dialog-in: dialog-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-overlay-in: overlay-in 200ms ease-out;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .theme-prumo,
+  .theme-cade {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Largura variável: a voz tipográfica do portfólio e do Prumo. */
+@utility type-wide {
+  font-stretch: 125%;
+}
+@utility type-narrow {
+  font-stretch: 75%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Páginas dos projetos demonstrativos. */
+.theme-ja-vai { --background: #fcdb55; --foreground: #282309; --accent: #282309; --ring: #282309; --display: var(--font-ja-vai, Georgia); }
+.theme-lastro { --background: #ede9ff; --foreground: #24184e; --accent: #24184e; --ring: #24184e; --display: var(--font-lastro, Georgia); }
+.theme-meridiano { --background: #13263d; --foreground: #e5f3ff; --accent: #e5f3ff; --ring: #e5f3ff; --display: var(--font-meridiano, Georgia); }
+.theme-fagulha { --background: #19102c; --foreground: #f8edff; --accent: #f8edff; --ring: #f8edff; --display: var(--font-fagulha, Georgia); }
+.theme-doca-9 { --background: #e5edf1; --foreground: #17303c; --accent: #17303c; --ring: #17303c; --display: var(--font-doca-9, Georgia); }
+.theme-ligeiro { --background: #1c2518; --foreground: #ecf7df; --accent: #ecf7df; --ring: #ecf7df; --display: var(--font-ligeiro, Georgia); }
+.theme-basalto { --background: #171717; --foreground: #f5f5f5; --accent: #f5f5f5; --ring: #f5f5f5; --display: var(--font-basalto, Georgia); }
+.theme-caderneta { --background: #fbf0df; --foreground: #482918; --accent: #482918; --ring: #482918; --display: var(--font-caderneta, Georgia); }
+
+.product {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  padding-inline: clamp(1rem, 5vw, 5rem);
+}
+.product > header, .product > footer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 1rem;
+  border-block-end: 1px solid currentColor;
+}
+.product > header > a { font: 700 1.6rem var(--display); }
+.product nav, .demo-row { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.product a, .product summary { text-decoration: underline; text-underline-offset: .25em; }
+.product nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.product-layout { display: grid; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 7vw, 6rem); }
+.product-intro h1 { font: 700 clamp(2.7rem, 7vw, 6.5rem)/.98 var(--display); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.product-intro p { margin-top: 1rem; max-width: 48ch; font-size: 1.125rem; }
+.product-demo { min-width: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid currentColor; background: color-mix(in srgb, currentColor 6%, var(--background)); overflow-wrap: anywhere; }
+.product-demo :is(form, details, p, .demo-row) { margin-block: .65rem; }
+.product :is(button, input, select, textarea) { min-height: 44px; border: 1px solid currentColor; padding: .5rem .75rem; background: var(--background); color: var(--foreground); max-width: 100%; }
+.product :is(input, select, textarea) { display: block; }
+.product textarea { width: 100%; min-height: 5rem; resize: vertical; }
+.product button { cursor: pointer; font-weight: 650; }
+.product button:is(:hover, [aria-pressed="true"]) { background: var(--foreground); color: var(--background); }
+.product button:disabled { cursor: default; opacity: .55; }
+.product :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.product summary { cursor: pointer; min-height: 44px; align-content: center; }
+.product blockquote, .deploy-log { padding: 1rem; border-inline-start: 3px solid currentColor; }
+.product footer { border-block-end: 0; border-block-start: 1px solid currentColor; }
+.theme-ja-vai { --display: var(--font-archivo); }
+.theme-ja-vai .product-demo { background: #fff7cc; }
+.delivery-map { height: clamp(15rem, 40vw, 26rem); background: #f5d46a; z-index: 0; }
+.theme-lastro { background: radial-gradient(ellipse at 85% 20%, #d7cbff, transparent 55%), var(--background); }
+.theme-lastro .product-demo { border-radius: 2rem; }
+.metric { font: 700 2.5rem var(--display); }
+.bars { height: 8rem; display: flex; align-items: end; gap: 6px; }
+.bars span { flex: 1; border-radius: .65rem .65rem 0 0; background: #6742be; }
+.theme-meridiano .product-intro h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.theme-meridiano .product-demo details { border-block-start: 1px solid currentColor; }
+.theme-fagulha { background: radial-gradient(ellipse at 50% 35%, #52277b, transparent 62%), var(--background); }
+.theme-fagulha .product-intro { text-align: center; }
+.theme-fagulha .product-intro p { margin-inline: auto; }
+.theme-fagulha .product-demo { width: min(100%, 48rem); margin-inline: auto; border-radius: 1.5rem; }
+.demo-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; }
+.demo-kpis div { border-block-end: 3px solid; padding-bottom: .5rem; }
+.demo-kpis strong { display: block; font: 700 2.5rem var(--display); }
+.table-scroll { overflow-x: auto; }
+.product table { border-collapse: collapse; width: 100%; text-align: left; }
+.product :is(td, th) { padding: .55rem; border-block-end: 1px solid currentColor; }
+.keyboard { padding: clamp(1rem, 4vw, 3rem); border: 1px solid; border-radius: 1rem; background: #303c28; }
+.keyboard-bright { background: #ecf7df; color: #1c2518; }
+.keyboard kbd { padding: .2em .4em; border: 1px solid; border-radius: .25rem; }
+.keyboard dialog { margin: auto; width: min(90%, 32rem); max-height: 90dvh; padding: 1.25rem; background: var(--background); color: var(--foreground); border: 1px solid; }
+.keyboard dialog button { display: block; margin-block: .5rem; }
+.keyboard dialog::backdrop { background: #000a; }
+.theme-basalto { background-image: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px); background-size: 32px 32px; }
+.theme-basalto .product-demo { background: var(--background); }
+.deploy-log { font-family: var(--display); }
+.notebook { display: grid; gap: 1rem; }
+.notebook aside { padding: 1rem; background: #efd9bd; }
+.notebook aside button { display: block; margin-top: .5rem; }
+.notebook h2 { font: 700 1.65rem var(--display); }
+@media (min-width: 800px) {
+  .theme-ja-vai .product-layout, .theme-lastro .product-layout, .theme-ligeiro .product-layout, .theme-basalto .product-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; }
+  .theme-meridiano .product-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: start; }
+  .notebook { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+}
